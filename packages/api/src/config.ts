@@ -28,6 +28,9 @@ export interface Config {
   rateLimitSendMax: number;
   rateLimitAdminMax: number;
   rateLimitWebhookMax: number;
+  sendgridWebhookPublicKey: string;
+  sendgridWebhookRequireSignature: boolean;
+  sendgridWebhookMaxAgeSeconds: number;
 }
 
 function loadConfig(): Config {
@@ -60,6 +63,9 @@ function loadConfig(): Config {
     rateLimitSendMax: parsePositiveInt(process.env.RATE_LIMIT_SEND_MAX, 120),
     rateLimitAdminMax: parsePositiveInt(process.env.RATE_LIMIT_ADMIN_MAX, 300),
     rateLimitWebhookMax: parsePositiveInt(process.env.RATE_LIMIT_WEBHOOK_MAX, 600),
+    sendgridWebhookPublicKey: process.env.SENDGRID_WEBHOOK_PUBLIC_KEY || '',
+    sendgridWebhookRequireSignature: process.env.SENDGRID_WEBHOOK_REQUIRE_SIGNATURE === 'true',
+    sendgridWebhookMaxAgeSeconds: parsePositiveInt(process.env.SENDGRID_WEBHOOK_MAX_AGE_SECONDS, 600),
   };
 }
 

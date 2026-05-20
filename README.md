@@ -45,6 +45,7 @@ Failover is useful, but it is not the main identity. The main identity is: know 
 - Trace log with request payload, recipients, status, provider attempts, and errors
 - Send detail timeline in the admin UI
 - SendGrid Event Webhook ingestion at `/webhooks/sendgrid`
+- Optional SendGrid Event Webhook signature verification
 - Basic notification preference store for opt-outs
 - Admin API for stats, traces, events, preferences, and provider health
 - Queryable trace search by text, recipient, status, provider, template, sender, and date range
@@ -65,7 +66,7 @@ This is not yet a production-grade black box. Important limitations:
 - There is no replay workflow yet.
 - SendGrid template-only sends require SendGrid and cannot fail over to SES/Postmark.
 - SES and Postmark adapters support a practical subset of SendGrid payloads.
-- Webhook signature verification is not implemented yet.
+- SendGrid webhook signature verification is opt-in and must be configured before exposing the webhook endpoint publicly.
 - Admin auth is a simple bearer token stored by the browser in `localStorage`.
 - Rate limiting is process-local and not shared across multiple API instances.
 - There is no queue, idempotency layer, scheduled retry worker, or tenant model.
@@ -227,6 +228,9 @@ npm run build
 | `RATE_LIMIT_SEND_MAX` | `/v3/mail/send` requests per token/IP per window | `120` |
 | `RATE_LIMIT_ADMIN_MAX` | `/api/*` requests per token/IP per window | `300` |
 | `RATE_LIMIT_WEBHOOK_MAX` | `/webhooks/sendgrid` requests per token/IP per window | `600` |
+| `SENDGRID_WEBHOOK_PUBLIC_KEY` | SendGrid Event Webhook public verification key | empty |
+| `SENDGRID_WEBHOOK_REQUIRE_SIGNATURE` | Reject SendGrid webhooks when no public key is configured | `false` |
+| `SENDGRID_WEBHOOK_MAX_AGE_SECONDS` | Allowed timestamp skew for signed webhooks | `600` |
 | `AWS_ACCESS_KEY_ID` | Optional SES access key | empty |
 | `AWS_SECRET_ACCESS_KEY` | Optional SES secret | empty |
 | `AWS_SES_REGION` | SES region | `ap-southeast-2` |
@@ -255,7 +259,16 @@ https://your-domain.example/webhooks/sendgrid
 
 The service injects `_ns_send_id` into each outbound personalization's `custom_args`. SendGrid sends that value back in events, allowing the admin UI to show delivery/open/click/bounce/drop events on the original trace.
 
-Webhook signature verification should be added before exposing this endpoint publicly.
+To verify signed SendGrid webhook requests, enable Signed Event Webhook in SendGrid, copy the public verification key, and set:
+
+```env
+SENDGRID_WEBHOOK_PUBLIC_KEY=your-sendgrid-webhook-public-key
+SENDGRID_WEBHOOK_REQUIRE_SIGNATURE=true
+```
+
+When `SENDGRID_WEBHOOK_PUBLIC_KEY` is set, the API verifies `X-Twilio-Email-Event-Webhook-Signature` and `X-Twilio-Email-Event-Webhook-Timestamp` against the raw request body before processing events.
+
+PEM-formatted public keys are supported. If your environment provider requires a single-line value, keep the PEM markers and replace line breaks with `\n`.
 
 ## Admin API
 
