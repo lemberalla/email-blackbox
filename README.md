@@ -71,7 +71,7 @@ This is not yet a production-grade black box. Important limitations:
 - There is no queue, idempotency layer, scheduled retry worker, or tenant model.
 - There is no deliverability management, domain setup workflow, or abuse handling.
 
-Use it as a useful internal tool, a self-hosted starter, or a base for a more serious transactional email trace system.
+Use it as a useful diagnostic tool, a self-hosted starter, or a base for a more serious transactional email trace system.
 
 ## Architecture
 
