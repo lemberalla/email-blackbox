@@ -1,0 +1,35 @@
+{
+  "name": "@notification-service/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:postgres": "vitest run src/__tests__/postgres-store.test.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1050.0",
+    "@fastify/cors": "^11.2.0",
+    "@fastify/static": "^9.1.3",
+    "@notification-service/shared": "*",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.8.5",
+    "pg": "^8.21.0",
+    "pino": "^9.2.0",
+    "uuid": "^10.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/pg": "^8.20.0",
+    "@types/uuid": "^10.0.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.6"
+  }
+}

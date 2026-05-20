@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply antialiased;
+    margin: 0;
+    min-width: 320px;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      #020202;
+    background-size: 34px 34px;
+    color: #f4f4f5;
+    font-family:
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      "Liberation Mono",
+      "Courier New",
+      monospace;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-1.5 h-1.5;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-700/70 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-500;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .terminal-panel {
+    @apply rounded-lg border border-white/15 bg-black/90 shadow-[0_0_0_1px_rgba(255,255,255,0.035),0_22px_70px_rgba(0,0,0,0.55)];
+  }
+
+  .terminal-panel-soft {
+    @apply rounded-lg border border-white/10 bg-zinc-950/80;
+  }
+
+  .terminal-label {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+  }
+
+  .terminal-input {
+    @apply h-10 rounded-md border border-white/15 bg-black px-3 text-sm text-white outline-none placeholder:text-zinc-600 focus:border-white/60 focus:ring-2 focus:ring-white/10;
+  }
+
+  .terminal-button {
+    @apply h-10 rounded-md border border-white/40 bg-white/10 px-4 text-sm font-semibold text-white transition-colors hover:bg-white/20 disabled:opacity-40;
+  }
+
+  .terminal-button-muted {
+    @apply h-10 rounded-md border border-white/10 bg-white/[0.03] px-3 text-sm font-medium text-zinc-300 transition-colors hover:border-white/30 hover:text-white disabled:opacity-40;
+  }
+
+  .terminal-table th {
+    @apply pb-3 pr-4 text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+  }
+
+  .terminal-table td {
+    @apply py-3 pr-4 text-sm;
+  }
+
+  .terminal-row {
+    @apply border-t border-white/10 transition-colors hover:bg-white/[0.04];
+  }
+}

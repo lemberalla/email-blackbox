@@ -1,0 +1,23 @@
+{
+  "name": "email-blackbox",
+  "license": "Apache-2.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "packages/api",
+    "packages/admin-ui"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev:api": "npm run dev --workspace=packages/api",
+    "dev:admin": "npm run dev --workspace=packages/admin-ui",
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:admin\"",
+    "test": "npm run test --workspace=packages/api",
+    "lint": "eslint packages/*/src"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5",
+    "vitest": "^4.1.6"
+  }
+}
