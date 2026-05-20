@@ -1,4 +1,4 @@
-import type { EmailTrace, NotificationPreference, StoredWebhookEvent } from '@notification-service/shared';
+import type { EmailTrace, NotificationPreference, StoredWebhookEvent } from '@email-blackbox/shared';
 
 export interface TraceUpdateRecord {
   id: string;

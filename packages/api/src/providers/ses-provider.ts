@@ -1,5 +1,5 @@
 import { SESv2Client, SendEmailCommand } from '@aws-sdk/client-sesv2';
-import type { SendGridMailSendRequest, IEmailProvider, ProviderSendResponse } from '@notification-service/shared';
+import type { SendGridMailSendRequest, IEmailProvider, ProviderSendResponse } from '@email-blackbox/shared';
 import { config } from '../config.js';
 
 export class SESProvider implements IEmailProvider {

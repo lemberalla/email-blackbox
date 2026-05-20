@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { MemoryStore } from '../storage/memory-store.js';
 import { PreferenceChecker } from '../services/preference-checker.js';
-import type { SendGridMailSendRequest } from '@notification-service/shared';
+import type { SendGridMailSendRequest } from '@email-blackbox/shared';
 
 describe('PreferenceChecker', () => {
   let store: MemoryStore;

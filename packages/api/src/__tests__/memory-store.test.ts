@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { MemoryStore } from '../storage/memory-store.js';
-import type { SendLogEntry, StoredWebhookEvent } from '@notification-service/shared';
+import type { SendLogEntry, StoredWebhookEvent } from '@email-blackbox/shared';
 
 function makeSendEntry(id: string, overrides?: Partial<SendLogEntry>): SendLogEntry {
   return {

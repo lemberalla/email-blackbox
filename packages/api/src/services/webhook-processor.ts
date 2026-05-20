@@ -1,5 +1,5 @@
-import type { SendGridWebhookEvent, StoredWebhookEvent, INotificationStore } from '@notification-service/shared';
-import { CUSTOM_ARG_SEND_ID } from '@notification-service/shared';
+import type { SendGridWebhookEvent, StoredWebhookEvent, INotificationStore } from '@email-blackbox/shared';
+import { CUSTOM_ARG_SEND_ID } from '@email-blackbox/shared';
 import { generateEventId } from '../utils/id-generator.js';
 
 export class WebhookProcessor {

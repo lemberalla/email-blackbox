@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import type { SendGridMailSendRequest, EmailTrace, INotificationStore } from '@notification-service/shared';
-import { CUSTOM_ARG_SEND_ID } from '@notification-service/shared';
+import type { SendGridMailSendRequest, EmailTrace, INotificationStore } from '@email-blackbox/shared';
+import { CUSTOM_ARG_SEND_ID } from '@email-blackbox/shared';
 import { validateApiKey } from '../middleware/auth.js';
 import { SendGridForwarder } from '../services/sendgrid-forwarder.js';
 import { PreferenceChecker } from '../services/preference-checker.js';

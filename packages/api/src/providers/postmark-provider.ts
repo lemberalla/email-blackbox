@@ -1,4 +1,4 @@
-import type { SendGridMailSendRequest, IEmailProvider, ProviderSendResponse } from '@notification-service/shared';
+import type { SendGridMailSendRequest, IEmailProvider, ProviderSendResponse } from '@email-blackbox/shared';
 import { config } from '../config.js';
 
 const POSTMARK_API_BASE = 'https://api.postmarkapp.com';

@@ -1,6 +1,6 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
-import type { IEmailProvider } from '@notification-service/shared';
+import type { IEmailProvider } from '@email-blackbox/shared';
 import { config } from './config.js';
 import { createStore } from './storage/index.js';
 import { SendGridForwarder } from './services/sendgrid-forwarder.js';

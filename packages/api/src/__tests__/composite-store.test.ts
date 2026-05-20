@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CompositeStore } from '../storage/index.js';
-import type { EmailTrace, NotificationPreference, StoredWebhookEvent } from '@notification-service/shared';
+import type { EmailTrace, NotificationPreference, StoredWebhookEvent } from '@email-blackbox/shared';
 
 const tempDirs: string[] = [];
 

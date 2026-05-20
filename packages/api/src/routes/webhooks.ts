@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import type { SendGridWebhookEvent } from '@notification-service/shared';
+import type { SendGridWebhookEvent } from '@email-blackbox/shared';
 import { WebhookProcessor } from '../services/webhook-processor.js';
 import { config } from '../config.js';
 import { createRateLimit } from '../middleware/rate-limit.js';

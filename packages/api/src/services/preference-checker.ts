@@ -1,4 +1,4 @@
-import type { SendGridMailSendRequest, INotificationStore } from '@notification-service/shared';
+import type { SendGridMailSendRequest, INotificationStore } from '@email-blackbox/shared';
 
 export interface PreferenceCheckResult {
   modifiedRequest: SendGridMailSendRequest;

@@ -1,5 +1,5 @@
 {
-  "name": "@notification-service/api",
+  "name": "@email-blackbox/api",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "@aws-sdk/client-sesv2": "^3.1050.0",
     "@fastify/cors": "^11.2.0",
     "@fastify/static": "^9.1.3",
-    "@notification-service/shared": "*",
+    "@email-blackbox/shared": "*",
     "dotenv": "^16.4.5",
     "fastify": "^5.8.5",
     "pg": "^8.21.0",

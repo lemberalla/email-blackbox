@@ -9,7 +9,7 @@ import type {
   PaginatedResult,
   StatsSnapshot,
   TraceSearchQuery,
-} from '@notification-service/shared';
+} from '@email-blackbox/shared';
 import type { StorageSnapshot, TraceUpdateRecord } from './snapshot.js';
 
 export class FileLogger implements INotificationStore {

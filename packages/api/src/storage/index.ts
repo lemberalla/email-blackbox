@@ -7,7 +7,7 @@ import type {
   PaginatedResult,
   StatsSnapshot,
   TraceSearchQuery,
-} from '@notification-service/shared';
+} from '@email-blackbox/shared';
 import { MemoryStore } from './memory-store.js';
 import { FileLogger } from './file-logger.js';
 import { PostgresStore } from './postgres-store.js';

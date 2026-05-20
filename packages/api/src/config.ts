@@ -1,6 +1,6 @@
 import 'dotenv/config';
-import { DEFAULT_PORT, DEFAULT_MEMORY_STORE_MAX, DEFAULT_LOG_DIR } from '@notification-service/shared';
-import type { ProviderName } from '@notification-service/shared';
+import { DEFAULT_PORT, DEFAULT_MEMORY_STORE_MAX, DEFAULT_LOG_DIR } from '@email-blackbox/shared';
+import type { ProviderName } from '@email-blackbox/shared';
 
 export type StorageDriver = 'jsonl' | 'postgres';
 

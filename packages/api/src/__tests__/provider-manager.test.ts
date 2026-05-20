@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect, vi } from 'vitest';
-import type { IEmailProvider, ProviderSendResponse, SendGridMailSendRequest } from '@notification-service/shared';
+import type { IEmailProvider, ProviderSendResponse, SendGridMailSendRequest } from '@email-blackbox/shared';
 import { ProviderManager } from '../services/provider-manager.js';
 
 function createMockProvider(

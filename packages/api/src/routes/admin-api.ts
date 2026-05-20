@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import type { INotificationStore, NotificationPreference, TraceSearchQuery } from '@notification-service/shared';
+import type { INotificationStore, NotificationPreference, TraceSearchQuery } from '@email-blackbox/shared';
 import { validateAdminKey } from '../middleware/auth.js';
 import { ProviderManager } from '../services/provider-manager.js';
 import { config } from '../config.js';

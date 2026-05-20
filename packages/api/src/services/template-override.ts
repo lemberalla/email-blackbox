@@ -1,4 +1,4 @@
-import type { SendGridMailSendRequest } from '@notification-service/shared';
+import type { SendGridMailSendRequest } from '@email-blackbox/shared';
 
 /**
  * Template override service — allows mapping template IDs to different ones.

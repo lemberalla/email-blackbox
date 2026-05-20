@@ -1,5 +1,5 @@
 {
-  "name": "@notification-service/admin-ui",
+  "name": "@email-blackbox/admin-ui",
   "version": "1.0.0",
   "private": true,
   "type": "module",

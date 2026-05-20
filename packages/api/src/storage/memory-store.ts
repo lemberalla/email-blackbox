@@ -7,7 +7,7 @@ import type {
   PaginatedResult,
   StatsSnapshot,
   TraceSearchQuery,
-} from '@notification-service/shared';
+} from '@email-blackbox/shared';
 import type { StorageSnapshot } from './snapshot.js';
 
 function paginate<T>(items: T[], page: number, pageSize: number): PaginatedResult<T> {

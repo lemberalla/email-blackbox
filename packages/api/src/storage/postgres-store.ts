@@ -12,7 +12,7 @@ import type {
   StoredWebhookEvent,
   TraceSearchQuery,
   TraceStatus,
-} from '@notification-service/shared';
+} from '@email-blackbox/shared';
 import { runPostgresMigrations } from './postgres-migrations.js';
 
 interface TraceRow {

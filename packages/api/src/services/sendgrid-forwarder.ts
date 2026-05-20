@@ -1,5 +1,5 @@
-import { SENDGRID_API_BASE } from '@notification-service/shared';
-import type { SendGridMailSendRequest, SendGridMailSendResponse } from '@notification-service/shared';
+import { SENDGRID_API_BASE } from '@email-blackbox/shared';
+import type { SendGridMailSendRequest, SendGridMailSendResponse } from '@email-blackbox/shared';
 import { config } from '../config.js';
 
 export class SendGridForwarder {

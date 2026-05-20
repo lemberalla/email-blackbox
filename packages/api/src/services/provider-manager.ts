@@ -5,7 +5,7 @@ import type {
   ProviderSendResult,
   ProviderAttempt,
   ProviderHealth,
-} from '@notification-service/shared';
+} from '@email-blackbox/shared';
 
 interface ProviderState {
   consecutiveFailures: number;

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import type { SendGridMailSendRequest } from '@notification-service/shared';
+import type { SendGridMailSendRequest } from '@email-blackbox/shared';
 
 // Mock fetch globally
 const mockFetch = vi.fn();

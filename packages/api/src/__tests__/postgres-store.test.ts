@@ -1,6 +1,6 @@
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { EmailTrace, StoredWebhookEvent } from '@notification-service/shared';
+import type { EmailTrace, StoredWebhookEvent } from '@email-blackbox/shared';
 import { PostgresStore } from '../storage/postgres-store.js';
 
 const databaseUrl = process.env.PG_TEST_DATABASE_URL;
